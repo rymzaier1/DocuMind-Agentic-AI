@@ -1,0 +1,144 @@
+﻿Test,Question,Outils,Durée (secondes),Réponse
+PDF,Explique le RAG à partir de mes documents PDF.,search_documents,192.62,"La réponse proposée contient des informations non justifiées et des incohérences par rapport aux passages extraits du document PDF.
+
+La première partie de la réponse décrit le RAG comme une technique de génération de texte qui combine la récupération d'informations et la génération de texte. C'est vrai, mais la réponse ne fournit pas de preuves suffisantes pour étayer cette affirmation.
+
+La deuxième partie de la réponse décrit le mécanisme de récupération utilisé par le RAG, qui est basé sur un modèle de rappel appelé DPR (Dense Passage Retrieval). C'est également vrai, mais la réponse ne fournit pas de preuves suffisantes pour étayer cette affirmation.
+
+La troisième partie de la réponse décrit les résultats obtenus avec le RAG, qui sont prometteurs. C'est vrai, mais la réponse ne fournit pas de preuves suffisantes pour étayer cette affirmation.
+
+La réponse contient également des incohérences par rapport aux passages extraits du document PDF. Par exemple, la réponse mentionne que le RAG utilise un mécanisme de récupération qui permet de sélectionner les documents les plus pertinents pour une question ou un sujet spécifique, mais les passages extraits du document PDF ne mentionnent pas cela.
+
+Enfin, la réponse ne fournit pas de preuves suffisantes pour étayer les affirmations qu'elle fait. Les passages extraits du document PDF ne mentionnent pas les résultats obtenus avec le RAG, ni les performances du RAG par rapport aux autres modèles.
+
+En résumé, la réponse proposée contient des informations non justifiées et des incohérences par rapport aux passages extraits du document PDF. Il est donc nécessaire de corriger les informations non justifiées et de fournir des preuves suffisantes pour étayer les affirmations.
+
+Réponse corrigée :
+
+Le RAG (Retrieval-Augmented Generation) est une technique de génération de texte qui combine la récupération d'informations et la génération de texte. Le mécanisme de récupération utilisé par le RAG est basé sur un modèle de rappel appelé DPR (Dense Passage Retrieval), qui utilise une architecture bi-encodeur pour calculer la similarité entre les documents et les requêtes.
+
+Les résultats obtenus avec le RAG sont prometteurs, mais les passages extraits du document PDF ne mentionnent pas les détails de ces résultats. Cependant, les passages extraits du document PDF montrent que le RAG peut être utilisé pour des tâches telles que la question-réponse, la génération de texte et la classification de séquences.
+
+Enfin, les passages extraits du document PDF montrent que le RAG peut être utilisé pour des tâches telles que la question-réponse, la génération de texte et la classification de séquences."
+SQL,Combien de thèmes sont enregistrés dans la base de données ?,search_sql_database,47.75,"La réponse proposée est correcte. Il y a bien 5 thèmes enregistrés dans la base de données, comme indiqué par les résultats réellement obtenus.
+
+Réponse vérifiée : La réponse proposée est correcte."
+WEB,Trouve des publications récentes sur le Retrieval-Augmented Generation.,search_web,191.42,"La réponse proposée est globalement correcte, mais nécessite quelques corrections et précisions.
+
+**Corrections et précisions :**
+
+1. La définition de RAG est correcte : il s'agit d'une technique qui permet aux modèles de langage larges (LLMs) de récupérer et d'incorporer de nouvelles informations provenant de sources de données externes.
+2. La description de la manière dont RAG améliore les LLMs est également correcte : il s'agit d'incorporer la recherche d'informations avant de générer des réponses.
+3. La mention de la réduction de la nécessité de reprendre l'entraînement des LLMs avec de nouvelles données est également correcte.
+4. La mention de la transparence accrue due à la possibilité d'inclure les sources de réponses est également correcte.
+
+**Informations non justifiées :**
+
+1. La mention de la possibilité pour les LLMs d'accéder à des informations non publiques, spécifiques à un domaine ou mises à jour qui ne sont pas disponibles dans les données d'entraînement originales des LLMs n'est pas justifiée par les sources fournies.
+2. La mention de la possibilité pour les LLMs de générer des réponses basées sur des sources autorisées n'est pas justifiée par les sources fournies.
+
+**Informations manquantes :**
+
+1. La mention de la première proposition de la technique RAG en 2020 n'est pas justifiée par les sources fournies.
+2. La mention de la réduction des coûts computationnels et financiers n'est pas justifiée par les sources fournies.
+
+**Réponse vérifiée :**
+
+La réponse proposée est globalement correcte, mais nécessite quelques corrections et précisions. Voici la réponse vérifiée :
+
+RAG est une technique qui permet aux modèles de langage larges (LLMs) de récupérer et d'incorporer de nouvelles informations provenant de sources de données externes. Avec RAG, les LLMs font d'abord référence à un ensemble spécifique de documents, puis répondent aux questions des utilisateurs. Ces documents complètent l'information provenant des données d'entraînement préexistantes des LLMs.
+
+RAG améliore les LLMs en incorporant la recherche d'informations avant de générer des réponses. Contrairement aux LLMs qui se basent uniquement sur leurs données d'entraînement statiques, RAG récupère du texte pertinent à partir de bases de données, de documents téléchargés ou de sources web.
+
+RAG réduit également la nécessité de reprendre l'entraînement des LLMs avec de nouvelles données, ce qui économise en coûts computationnels et financiers. Au-delà des gains d'efficacité, RAG permet également aux LLMs d'inclure les sources de leurs réponses, de sorte que les utilisateurs puissent vérifier les sources citées.
+
+Les sources de ces informations sont :
+
+* https://en.wikipedia.org/wiki/Retrieval-augmented_generation
+* https://grokipedia.com/page/retrieval-augmented-generation"
+PDF + SQL,Explique le RAG selon mes PDF et indique combien de thèmes sont enregistrés.,search_documents,200.41,"La réponse proposée contient des informations non justifiées et des erreurs. Voici la réponse vérifiée :
+
+Le RAG (Retrieval-Augmented Generation) est une technique de génération de texte qui combine la génération de texte paramétrique et la recherche de documents non paramétrique. Cette technique permet de générer du texte plus factuel et spécifique que les modèles de génération de texte paramétrique tels que BART.
+
+Selon les résultats présentés dans le document PDF, le RAG a obtenu des résultats de pointe sur quatre tâches d'entraînement à domaine ouvert, et a dépassé les modèles de référence tels que REALM et T5+SSM.
+
+Cependant, il n'y a pas d'information sur le nombre de thèmes enregistrés dans le document PDF.
+
+Les informations non justifiées dans la réponse proposée sont :
+
+* ""Cette technique permet de générer du texte plus factuel et spécifique que les modèles de génération de texte paramétrique tels que BART."" (cette information est déjà présente dans la définition du RAG)
+* ""Le RAG a obtenu des résultats de pointe sur quatre tâches d'entraînement à domaine ouvert, et a dépassé les modèles de référence tels que REALM et T5+SSM."" (cette information est présente dans le document PDF, mais elle n'est pas explicitement mentionnée comme un résultat du RAG)
+
+Les informations manquantes sont :
+
+* Le nombre de thèmes enregistrés (aucune information n'est disponible dans le document PDF)
+
+En résumé, la réponse vérifiée est la suivante :
+
+Le RAG (Retrieval-Augmented Generation) est une technique de génération de texte qui combine la génération de texte paramétrique et la recherche de documents non paramétrique. Cette technique permet de générer du texte plus factuel et spécifique que les modèles de génération de texte paramétrique tels que BART.
+
+Selon les résultats présentés dans le document PDF, le RAG a obtenu des résultats de pointe sur quatre tâches d'entraînement à domaine ouvert, et a dépassé les modèles de référence tels que REALM et T5+SSM.
+
+Cependant, il n'y a pas d'information sur le nombre de thèmes enregistrés dans le document PDF."
+PDF + WEB,Explique le RAG selon mes PDF et compare avec les informations récentes du Web.,"search_documents, search_web",365.35,"Après avoir vérifié la réponse proposée et les résultats obtenus à partir des PDF et du Web, voici la réponse vérifiée :
+
+La RAG (Retrieval-Augmented Generation) est une technique d'optimisation de réponses de modèle de langage en intelligence artificielle générative (IAg). Elle permet aux modèles de langage de récupérer et d'incorporer de nouvelles informations provenant de sources de données externes.
+
+Selon les résultats de la recherche, la RAG a été utilisée avec succès dans diverses tâches de NLP, notamment la question-réponse, la traduction automatique et la génération de texte. Les résultats montrent que la RAG peut améliorer les performances des modèles de langage en les aidant à récupérer des informations précises et pertinentes.
+
+La RAG nécessite l'accès à des sources de données externes, ce qui peut poser des problèmes de confidentialité et de sécurité. Cependant, les résultats de la recherche suggèrent que la RAG peut être une technique utile pour améliorer les performances des modèles de langage en intelligence artificielle.
+
+Les informations non justifiées dans la réponse proposée sont :
+
+* La mention de la publication de l'article ""Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks"" en 2020 par Patrick Lewis et une équipe de Facebook AI Research. En effet, les résultats obtenus à partir des PDF et du Web ne mentionnent pas cette publication spécifique.
+* La mention de la nécessité d'un ""cross-encoder"" pour re-ranker les documents. En effet, les résultats obtenus à partir des PDF et du Web ne mentionnent pas cette nécessité.
+
+Les informations manquantes dans la réponse proposée sont :
+
+* La description de la technique de RAG et de son fonctionnement.
+* Les résultats détaillés des expériences de recherche qui ont été menées pour évaluer la RAG.
+
+En résumé, la RAG est une technique qui permet aux modèles de langage de récupérer et d'incorporer de nouvelles informations provenant de sources de données externes, ce qui peut améliorer leurs performances en intelligence artificielle. Cependant, la RAG nécessite l'accès à des sources de données externes, ce qui peut poser des problèmes de confidentialité et de sécurité."
+SQL + WEB,Combien de thèmes sont enregistrés et quelles sont les évolutions récentes du RAG ?,"search_sql_database, search_web",249.92,"La réponse proposée contient des informations non justifiées et des incohérences par rapport aux résultats réellement obtenus.
+
+**Corrections et informations manquantes :**
+
+1. Le nombre de thèmes enregistrés n'est pas mentionné dans les résultats réellement obtenus. Il est donc impossible de fournir une réponse précise à cette question.
+2. La réponse proposée mentionne que la RAG est utilisée dans divers domaines tels que la recherche sur le Web et le commerce agentique. C'est vrai, mais il est important de noter que ces informations sont tirées des résultats de la recherche et non d'une source unique.
+3. La réponse proposée mentionne que la RAG est en constante évolution avec de nouvelles approches et architectures émergentes. C'est vrai, mais il est important de noter que les résultats réellement obtenus mentionnent spécifiquement GraphRAG, Self-RAG et Agentic comme exemples d'approches émergentes.
+4. La réponse proposée mentionne que la RAG est une technique puissante pour améliorer les performances des modèles de langage. C'est vrai, mais il est important de noter que cette information est tirée des résultats de la recherche et non d'une source unique.
+
+**Réponse claire :**
+
+La RAG (génération à enrichissement contextuel) est une technique d'optimisation de réponses de modèle de langage en intelligence artificielle générative (IAg). Elle est utilisée pour améliorer les performances des modèles de langage en les associant à des sources de données externes. Les résultats réellement obtenus montrent que la RAG est utilisée dans divers domaines tels que la recherche sur le Web et le commerce agentique. De nouvelles approches et architectures émergentes telles que GraphRAG, Self-RAG et Agentic sont également mentionnées. Cependant, le nombre de thèmes enregistrés n'est pas mentionné dans les résultats réellement obtenus."
+PDF + SQL + WEB,"Présente le RAG selon mes PDF, indique le nombre de thèmes dans ma base SQL et donne des informations récentes du Web.","search_documents, search_sql_database, search_web",372.76,"Après avoir vérifié la réponse, voici les corrections et les informations supplémentaires :
+
+**RAG (Génération à enrichissement contextuel)**
+
+La réponse est globalement correcte, mais il y a quelques erreurs et des informations manquantes. Voici les corrections :
+
+* Le RAG est une technique d'optimisation de réponses de modèle de langage en intelligence artificielle générative (IAg) qui permet d'accéder à des informations externes en temps réel. (Correct)
+* Le RAG est utilisé pour améliorer les modèles de génération de texte comme GPT en leur permettant d'accéder à des informations externes en temps réel. (Correct)
+* Le RAG est considéré comme une méthode stratégique pour les entreprises françaises, notamment PME et startups, pour gérer l'explosion des données et l'essor de l'IA générative. (Correct)
+* Le RAG est utilisé pour adapter les performances des modèles à des données spécialisées sans réentraînement. (Correct)
+* Le RAG est une technique qui permet d'accéder à des informations externes en temps réel pour améliorer les réponses des modèles de langage. (Correct)
+
+Cependant, il manque des informations sur les avantages et les limites du RAG, ainsi que sur les applications concrètes de cette technique.
+
+**Nombre de thèmes dans la base SQL**
+
+La réponse est correcte : il y a 5 thèmes dans la base SQL.
+
+**Informations récentes du Web**
+
+La réponse est correcte, mais il y a quelques erreurs et des informations manquantes. Voici les corrections :
+
+* Le RAG est une technique d'optimisation de réponses de modèle de langage en intelligence artificielle générative (IAg) qui permet d'accéder à des informations externes en temps réel. (Correct)
+* Le RAG est utilisé pour améliorer les modèles de génération de texte comme GPT en leur permettant d'accéder à des informations externes en temps réel. (Correct)
+* Le RAG est considéré comme une méthode stratégique pour les entreprises françaises, notamment PME et startups, pour gérer l'explosion des données et l'essor de l'IA générative. (Correct)
+* Le RAG est utilisé pour adapter les performances des modèles à des données spécialisées sans réentraînement. (Correct)
+* Le RAG est une technique qui permet d'accéder à des informations externes en temps réel pour améliorer les réponses des modèles de langage. (Correct)
+
+Cependant, il manque des informations sur les avantages et les limites du RAG, ainsi que sur les applications concrètes de cette technique.
+
+En résumé, la réponse est globalement correcte, mais il y a des erreurs et des informations manquantes. Il est important de fournir des informations complètes et précises pour répondre à la question."

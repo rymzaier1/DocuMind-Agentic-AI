@@ -1,5 +1,6 @@
 
 from langchain_ollama import ChatOllama
+from langchain_core.tools import tool
 from langgraph.prebuilt import create_react_agent
 from langgraph.checkpoint.memory import InMemorySaver
 
@@ -8,59 +9,42 @@ from src.tools.sql_tool import search_sql_database
 from src.tools.web_tool import search_web
 
 
-# Modèle principal
+# ==================================================
+# 1. MODELE PRINCIPAL
+# ==================================================
+
 llm = ChatOllama(
     model="llama3.1:8b",
     temperature=0
 )
 
-# Trois outils de recherche
 tools = [
     search_documents,
     search_sql_database,
     search_web
 ]
 
-# Instructions de l'agent
 SYSTEM_PROMPT = """
-Tu es DocuMind Agent, un assistant intelligent de recherche
-et d'analyse d'informations.
+Tu es DocuMind Agent, un assistant intelligent de recherche.
 
 Tu disposes de trois outils :
-1. search_documents : recherche dans les documents PDF.
-2. search_sql_database : recherche dans la base SQLite.
+1. search_documents : recherche dans les PDF.
+2. search_sql_database : recherche dans SQLite.
 3. search_web : recherche sur Internet.
 
-SELECTION DES OUTILS :
+Règles :
 - Réponds directement aux salutations.
-- Réponds directement aux informations déjà présentes
-  dans la conversation.
-- N'utilise aucun outil pour une information déjà connue.
-- Utilise search_documents pour les questions sur les PDF.
-- Utilise search_sql_database pour les données structurées.
-- Utilise search_web pour les informations récentes.
-- Combine plusieurs outils si la question nécessite
-  plusieurs sources.
-
-FIABILITE :
-- Ne fabrique aucune information.
-- Utilise uniquement les résultats réellement obtenus.
-- Distingue les sources PDF, SQL et Web.
-- Signale les informations manquantes.
-- RAG signifie Retrieval-Augmented Generation.
-
-REPONSES :
+- Utilise les outils adaptés aux questions.
+- Combine les outils si nécessaire.
+- N'invente aucune information.
 - Réponds en français.
 - Pour les PDF, indique le fichier et la page.
 - Pour SQL, indique les résultats.
 - Pour le Web, indique les URL.
-- Signale les limites des recherches.
 """
 
-# Mémoire conversationnelle
 memory = InMemorySaver()
 
-# Création de l'agent LangGraph
 agent = create_react_agent(
     model=llm,
     tools=tools,
@@ -69,8 +53,48 @@ agent = create_react_agent(
 )
 
 
+# ==================================================
+# 2. DEUXIEME AGENT : VERIFICATION
+# ==================================================
+
+@tool
+def inspect_evidence(evidence: str) -> str:
+    """Fournit les résultats des outils au vérificateur."""
+    return evidence
+
+
+
+VERIFIER_PROMPT = """
+Tu es DocuMind Verification Agent.
+
+Tu vérifies les réponses de l'agent principal
+en comparant les réponses avec les preuves fournies.
+
+Règles obligatoires :
+- Ne valide jamais une réponse sans vérifier les preuves.
+- Pour une question demandant le nombre de thèmes,
+  distingue le nombre de thèmes du nombre de relations
+  entre documents et thèmes.
+- Une requête COUNT(*) avec plusieurs tables jointes
+  peut compter les relations et non les thèmes distincts.
+- Si nécessaire, explique cette différence.
+- Ne transforme jamais un résultat SQL incorrect
+  en information certaine.
+- N'invente aucune donnée.
+- Réponds en français.
+- Utilise inspect_evidence avant de répondre.
+"""
+
+
+verification_agent = create_react_agent(
+    model=llm,
+    tools=[inspect_evidence],
+    prompt=VERIFIER_PROMPT
+)
+
+
 def reflect_on_answer(question, answer, sources):
-    """Vérifie la réponse à partir des résultats des outils."""
+    """Deuxième agent chargé de vérifier la réponse."""
 
     if not sources:
         return answer
@@ -82,36 +106,36 @@ def reflect_on_answer(question, answer, sources):
     )
 
     prompt = f"""
-Tu es un vérificateur de réponses.
-
-Question :
-{question}
+Question : {question}
 
 Réponse proposée :
 {answer}
 
-Résultats réellement obtenus :
+Preuves disponibles :
 {evidence}
 
-Vérifie la réponse.
-- Corrige les informations non justifiées.
-- N'invente aucune information.
-- Signale les informations manquantes.
-- Réponds clairement en français.
-
-Réponse vérifiée :
+Produis la réponse finale vérifiée.
 """
 
     try:
-        result = llm.invoke(prompt)
-        return result.content.strip()
+        result = verification_agent.invoke({
+            "messages": [
+                {"role": "user", "content": prompt}
+            ]
+        })
+
+        return result["messages"][-1].content.strip()
+
     except Exception as error:
-        print(f"Erreur de vérification : {error}")
+        print(f"Erreur du deuxième agent : {error}")
         return answer
 
 
+# ==================================================
+# 3. FONCTION PRINCIPALE
+# ==================================================
+
 def ask_agent(question: str, session_id: str = "default"):
-    """Interroge l'agent et retourne réponse et traces."""
 
     if not question or not question.strip():
         return {
@@ -144,7 +168,6 @@ def ask_agent(question: str, session_id: str = "default"):
                 "sources": []
             }
 
-        # Messages du tour actuel uniquement
         start_index = max(
             (
                 i for i, message in enumerate(messages)
@@ -172,7 +195,6 @@ def ask_agent(question: str, session_id: str = "default"):
                     "result": message.content
                 })
 
-        # Vérification après recherche
         verified_response = reflect_on_answer(
             question,
             response,
